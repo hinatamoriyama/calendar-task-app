@@ -42,11 +42,11 @@ class TaskStore extends ChangeNotifier {
     await prefs.setString(_storageKey, raw);
   }
 
-  /// タスクを追加する。
-  void addTask(String title) {
+  /// タスクを追加する。dueDate を指定すると期日付きで登録される。
+  void addTask(String title, {DateTime? dueDate}) {
     final trimmed = title.trim();
     if (trimmed.isEmpty) return;
-    _tasks.add(Task(title: trimmed));
+    _tasks.add(Task(title: trimmed, dueDate: dueDate));
     notifyListeners();
     save();
   }
